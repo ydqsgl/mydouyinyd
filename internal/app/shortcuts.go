@@ -369,7 +369,7 @@ var keyGroups = []struct {
 		{onOff(runtime.GOOS == "darwin", "⌘ + 滚轮", "Ctrl + 滚轮"), "缩放画面（抖音与直播），放大后左键拖动画面"},
 	}, []keyActionID{actPrev, actNext, actPlayPause, actSeekBack, actSeekForward, actBoostHold, actSeekStart, actClear, actFullscreen, actTheater, actVolumeUp, actVolumeDown, actSpeedUp, actSpeedDown, actSpeedReset, actRotateVideo, actResetRotation, actMirrorH, actMirrorV}},
 	{"窗口", []fixedKey{
-		{onOff(runtime.GOOS == "darwin", "⌘1 / ⌘2 / ⌘3 / ⌘4 / ⌘5 / ⌘6", "Ctrl + 1 / 2 / 3 / 4 / 5 / 6"), "切换短视频 / 红果短剧 / 视频社区 / 影视剧集 / 聚合直播 / 阅读听书（同组再按切换子频道）"},
+		{onOff(runtime.GOOS == "darwin", "⌘1 / ⌘2 / ⌘3 / ⌘4 / ⌘5 / ⌘6 / ⌘7", "Ctrl + 1 / 2 / 3 / 4 / 5 / 6 / 7"), "切换短视频 / 红果短剧 / 视频社区 / 影视剧集 / 聚合直播 / 阅读听书 / 通讯（同组再按切换子频道）"},
 		{pinKeyName, "窗口置顶"},
 		{seeThroughKeyName, "置顶窗口和小窗更不透明 / 更透明（会先置顶）"},
 		{zoomKeyName, "放大 / 缩小 / 还原界面"},

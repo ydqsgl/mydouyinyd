@@ -41,6 +41,7 @@ const (
 	modeFanqie
 	modeLive
 	modeXimalaya
+	modeTelegram
 	modePlugin
 )
 
@@ -55,6 +56,7 @@ var builtinModes = []appMode{
 	modeFanqie,
 	modeLive,
 	modeXimalaya,
+	modeTelegram,
 }
 
 func (m appMode) String() string {
@@ -83,6 +85,8 @@ func (m appMode) String() string {
 		return "live"
 	case modeXimalaya:
 		return "ximalaya"
+	case modeTelegram:
+		return "telegram"
 	}
 	return "douyin"
 }
@@ -109,6 +113,8 @@ func parseBuiltinAppMode(s string) (appMode, bool) {
 		return modeLive, true
 	case "ximalaya", "xmly", "xm", "myximalaya":
 		return modeXimalaya, true
+	case "telegram", "tg", "mytelegram":
+		return modeTelegram, true
 	}
 	return modeDouyin, false
 }
@@ -198,6 +204,8 @@ func modeTitle(m appMode) string {
 		return "MyLive"
 	case modeXimalaya:
 		return "MyXimalaya"
+	case modeTelegram:
+		return "MyTelegram"
 	}
 	return "MyDouyin"
 }
@@ -235,6 +243,8 @@ func modeLogo(m appMode) *ui.Bitmap {
 		return liveLogo
 	case modeXimalaya:
 		return ximalayaLogo
+	case modeTelegram:
+		return telegramLogo
 	}
 	return logo
 }
@@ -1008,6 +1018,7 @@ const (
 	modeGroupVOD
 	modeGroupLive
 	modeGroupRead
+	modeGroupChat
 	modeGroupCount
 )
 
@@ -1023,6 +1034,8 @@ func (id modeGroupID) String() string {
 		return "live"
 	case modeGroupRead:
 		return "read"
+	case modeGroupChat:
+		return "chat"
 	}
 	return "short"
 }
@@ -1058,6 +1071,7 @@ var modeGroupDefs = [modeGroupCount]modeGroupDef{
 	modeGroupVOD:     {modeGroupVOD, "影视剧集", "影视", []appMode{modeRenren, modeTVBox}},
 	modeGroupLive:    {modeGroupLive, "聚合直播", "聚合直播", []appMode{modeLive}},
 	modeGroupRead:    {modeGroupRead, "阅读听书", "读听", []appMode{modeFanqie, modeXimalaya}},
+	modeGroupChat:    {modeGroupChat, "通讯", "通讯", []appMode{modeTelegram}},
 }
 
 // modeGroup is one visible group derived from modeLayout.shown().
@@ -1494,6 +1508,8 @@ func (a *app) suspendMode(m appMode) {
 		a.liveSuspend()
 	case modeXimalaya:
 		a.xmSuspend()
+	case modeTelegram:
+		a.tgSuspend()
 	default:
 		if m.isPlugin() {
 			a.pluginSuspend(a.resolvePluginID(m))
@@ -1539,6 +1555,8 @@ func (a *app) enterMode(m appMode) {
 		if a.win != nil && (!a.signedIn || a.me.ID == "") {
 			a.startTikTokLogin()
 		}
+	case modeTelegram:
+		a.tgEnsure()
 	default:
 		if m.isPlugin() {
 			id := a.resolvePluginID(m)
@@ -1773,6 +1791,7 @@ var builtinModeAbout = [int(modePlugin)]modeAboutInfo{
 	modeFanqie:   {"番茄", "番茄小说 · 书架 · 阅读"},
 	modeLive:     {"聚合直播", "聚合直播 · 虎牙 · 斗鱼 · B站 · 抖音 · Twitch"},
 	modeXimalaya: {"喜马拉雅", "喜马拉雅 · 有声书 · 播客 · 榜单"},
+	modeTelegram: {"Telegram", "Telegram 网页版 · 私聊 · 群组 · 频道"},
 }
 
 func modeAboutOf(m appMode) modeAboutInfo {

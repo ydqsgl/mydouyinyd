@@ -492,5 +492,6 @@ var enTextCore = map[string]string{
 	"影视剧集": "Movies & TV",
 	"阅读听书": "Read & Audio",
 	"读听":   "Read",
-	"切换短视频 / 红果短剧 / 视频社区 / 影视剧集 / 聚合直播 / 阅读听书（同组再按切换子频道）": "Switch Short Video / Hongguo / Video / Movies & TV / MyLive / Read & Audio (press again to toggle in group)",
+	"切换短视频 / 红果短剧 / 视频社区 / 影视剧集 / 聚合直播 / 阅读听书（同组再按切换子频道）":      "Switch Short Video / Hongguo / Video / Movies & TV / MyLive / Read & Audio (press again to toggle in group)",
+	"切换短视频 / 红果短剧 / 视频社区 / 影视剧集 / 聚合直播 / 阅读听书 / 通讯（同组再按切换子频道）": "Switch Short Video / Hongguo / Video / Movies & TV / MyLive / Read & Audio / Chat (press again to toggle in group)",
 }

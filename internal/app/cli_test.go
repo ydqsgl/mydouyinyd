@@ -212,6 +212,7 @@ func TestParseCLI(t *testing.T) {
 			{[]string{"--new-window"}, modeNone, ""},
 			{[]string{"--secondary"}, modeNone, ""},
 			{[]string{"--new-window", "live"}, modeLive, ""},
+			{[]string{"--new-window", "telegram"}, modeTelegram, ""},
 			{[]string{"--secondary", "bili", "BV1xx411c7mD"}, modeBili, "BV1xx411c7mD"},
 			{[]string{"--new-window=live"}, modeLive, ""},
 			{[]string{"--secondary=hg", "龙王赘婿"}, modeHongguo, "龙王赘婿"},

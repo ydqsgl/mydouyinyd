@@ -1596,6 +1596,7 @@ var settingsModeGroupLabels = [modeGroupCount]string{
 	modeGroupVOD:     "影视剧集",
 	modeGroupLive:    "聚合直播",
 	modeGroupRead:    "阅读听书",
+	modeGroupChat:    "通讯",
 }
 
 var settingsKeyScopes = []struct {

@@ -455,6 +455,8 @@ func (a *app) view(c *ui.Context) {
 		a.mainVideo.off = true
 	case modeXimalaya:
 		a.mainVideo.off = true
+	case modeTelegram:
+		a.mainVideo.off = true // Telegram videos play inside the WebView
 	default:
 		if a.mode.isPlugin() {
 			a.mainVideo.off = !a.pluginPlaying() || a.settingsOpen || a.upd.dialogOpen || a.pluginModalOpen() || a.picViewer.open
@@ -704,6 +706,10 @@ func (a *app) view(c *ui.Context) {
 		}
 		if a.mode == modeXimalaya {
 			a.xmView(c)
+			return
+		}
+		if a.mode == modeTelegram {
+			a.tgView(c)
 			return
 		}
 		if a.mode.isPlugin() {

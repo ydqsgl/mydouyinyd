@@ -395,3 +395,12 @@ var ximalayaLogoPNG []byte
 // ximalayaLogo is the MyXimalaya mode icon, shown in the top-left brand
 // switcher, edge dock, and brand menu.
 var ximalayaLogo = mustDecodeBitmap(ximalayaLogoPNG)
+
+// telegram_logo.png is the MyTelegram rounded-square badge at 128 pixels.
+//
+//go:embed telegram_logo.png
+var telegramLogoPNG []byte
+
+// telegramLogo is the MyTelegram mode icon, shown in the top-left brand
+// switcher, edge dock, and brand menu.
+var telegramLogo = mustDecodeBitmap(telegramLogoPNG)

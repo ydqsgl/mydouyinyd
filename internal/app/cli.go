@@ -625,6 +625,8 @@ func parseCLIModeWithRegistry(token string, reg *plugin.Registry) (appMode, bool
 		return modeLive, true
 	case "xm", "xmly", "ximalaya", "myximalaya", "喜马拉雅":
 		return modeXimalaya, true
+	case "tg", "telegram", "mytelegram":
+		return modeTelegram, true
 	}
 	key = legacyModeName(key)
 	if reg != nil {

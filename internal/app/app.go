@@ -968,10 +968,11 @@ type app struct {
 	ext                  extPlayback                                                                                          // 外部播放器 for 红果 (ext_player.go)
 	cli                  cliState                                                                                             // CLI dispatch state (cli.go)
 
-	web       web  // the app's Douyin page, which logs in and writes (web.go)
-	signedIn  bool // WebKit holds a login
-	loginOpen bool // Douyin's login shows over the window
-	loginGen  int  // counts the logins shown, each waited for once
+	web       web          // the app's Douyin page, which logs in and writes (web.go)
+	tg        *telegramApp // Telegram webview mode (telegram.go)
+	signedIn  bool         // WebKit holds a login
+	loginOpen bool         // Douyin's login shows over the window
+	loginGen  int          // counts the logins shown, each waited for once
 	login     login
 
 	// The Douyin accounts kept and the one in use (dy_accounts.go).
